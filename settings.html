@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT-TV Launcher Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            /* Material Design 3 Dark Theme - YouTube Style */
+            --md-sys-color-primary: #ff0000;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-background: #0f0f0f;
+            --md-sys-color-surface: #1a1a1a;
+            --md-sys-color-surface-variant: #2a2a2a;
+            --md-sys-color-on-surface: #ffffff;
+            --md-sys-color-on-surface-variant: #aaaaaa;
+            --md-sys-color-outline: #3f3f3f;
+            --md-sys-color-primary-container: #4a0002;
+            --md-sys-color-on-primary-container: #ffdad6;
+            --sidebar-width: 240px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-surface);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--md-sys-color-background);
+            padding: 24px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-right: 1px solid var(--md-sys-color-outline);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 12px 24px;
+            color: white;
+        }
+
+        .sidebar-logo svg {
+            width: 48px;
+            height: 48px;
+            fill: currentColor;
+        }
+
+        .sidebar-logo h2 {
+            font-family: 'Outfit', sans-serif;
+            color: white;
+            font-size: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface);
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background-color: var(--md-sys-color-surface-variant);
+        }
+
+        .nav-item.active {
+            background-color: var(--md-sys-color-surface-variant);
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            padding: 48px 64px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .view {
+            display: none;
+            max-width: 900px;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        .section-card {
+            background-color: var(--md-sys-color-surface);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid var(--md-sys-color-outline);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--md-sys-color-outline);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-name {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .setting-desc {
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        /* Profile CRUD Table */
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .profile-table th {
+            text-align: left;
+            padding-bottom: 16px;
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-table td {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--md-sys-color-outline);
+        }
+
+        .profile-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .profile-row:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--md-sys-color-on-surface-variant);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: var(--md-sys-color-surface-variant);
+            color: white;
+        }
+
+        .icon-btn.delete:hover {
+            color: #ff4d4d;
+        }
+
+        /* Modal / Dialog */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--md-sys-color-surface);
+            width: 480px;
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid var(--md-sys-color-outline);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+        }
+
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--md-sys-color-background);
+            border: 1px solid var(--md-sys-color-outline);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--md-sys-color-primary);
+        }
+
+        /* Switch Styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--md-sys-color-outline);
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--md-sys-color-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Outfit', sans-serif;
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: var(--md-sys-color-primary); color: white; }
+        .btn-primary:hover { filter: brightness(1.2); }
+        .btn-outline { background: transparent; border: 1px solid var(--md-sys-color-outline); color: white; }
+        .btn-outline:hover { background: var(--md-sys-color-surface-variant); }
+
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: calc(var(--sidebar-width) / 2 + 50%);
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+            <h2>YT-TV Launcher</h2>
+        </div>
+        <div class="nav-item active" data-view="general">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Dashboard
+        </div>
+        <div class="nav-item" data-view="profiles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            Device Profiles
+        </div>
+        <div class="nav-item" data-view="advanced">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Advanced Window
+        </div>
+        <div class="nav-item" data-view="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            About
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard / General View -->
+        <div id="view-general" class="view active">
+            <h1>Dashboard</h1>
+            <div class="section-card">
+                <h2 class="section-title">Status</h2>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <p class="setting-name">PWA Optimized Header</p>
+                        <p class="setting-desc" id="currentUAStatus">Device profile is active.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-card">
+                <h2 class="section-title">Appearance Defaults</h2>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <p class="setting-name">Global Interface Zoom</p>
+                        <p class="setting-desc">Set the default scale for the YT-TV interface.</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <input type="range" id="uiZoom" min="50" max="200" value="100" style="accent-color: #f00;">
+                        <span id="zoomValue" style="width: 40px; font-weight: 700;">100%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">Playback</h2>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <p class="setting-name">Force Maximum Manual Quality</p>
+                        <p class="setting-desc">Automatically selects the highest resolution in the manual menu. <br><span style="color: var(--md-sys-color-primary);">Warning:</span> This may prevent "Auto" mode from reaching 4K/8K on some devices. Disable if you only see up to 720p.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="forceQuality">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profiles View -->
+        <div id="view-profiles" class="view">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                <h1>Device Profiles</h1>
+                <button class="btn btn-primary" id="addProfileBtn">+ Add Profile</button>
+            </div>
+            
+            <div class="section-card">
+                <table class="profile-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%;">Name / Category</th>
+                            <th style="width: 50%;">User-Agent Signature</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="profileTableBody">
+                        <!-- Profiles injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Advanced Window View -->
+        <div id="view-advanced" class="view">
+            <h1>Always on Top</h1>
+            <div class="section-card">
+                <h2 class="section-title">Enable Labs Mode</h2>
+                <p class="setting-desc" style="margin-bottom: 24px;">Activate "Document Picture-in-Picture" to keep YT-TV floating above all other applications.</p>
+                <div class="actions" style="margin-top: 0; justify-content: flex-start;">
+                    <button class="btn btn-primary" id="triggerPip">Start Always on Top</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- About View -->
+        <div id="view-about" class="view">
+            <h1>About</h1>
+            <div class="section-card">
+                <p class="setting-desc">YT-TV Launcher • Version 3.0.0</p>
+                <p class="setting-desc" style="margin-top: 12px;">Providing desktop users with the ultimate YT-TV (Leanback) experience since 2024.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="profileModalOverlay">
+        <div class="modal">
+            <h2 class="modal-title" id="modalTitle">Add Device Profile</h2>
+            <div class="form-group">
+                <label class="form-label">Profile Name</label>
+                <input type="text" id="profName" class="form-input" placeholder="e.g. My Sony 4K TV">
+            </div>
+            <div class="form-group">
+                <label class="form-label">User-Agent String</label>
+                <textarea id="profUA" class="form-input" style="height: 100px; resize: none;"></textarea>
+            </div>
+            <div class="actions">
+                <button class="btn btn-outline" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalSave">Save Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Profile Updated</div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

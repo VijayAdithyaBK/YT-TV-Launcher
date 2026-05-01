@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "YT-TV Launcher",
+  "version": "1.0",
+  "description": "Enables the YT-TV Launcher (Leanback) interface on PC by spoofing headers.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "windows"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "options_page": "settings.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/tv*"],
+      "js": ["content_script.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "32": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["pwa_manifest.json", "icon.png"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}

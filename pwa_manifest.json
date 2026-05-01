@@ -1,0 +1,22 @@
+{
+  "name": "YT-TV Launcher",
+  "short_name": "YT-TV",
+  "description": "Watch your favorite YT-TV Launcher on your PC in a standalone app window.",
+  "start_url": "https://www.youtube.com/tv",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#ff0000",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "orientation": "any"
+}

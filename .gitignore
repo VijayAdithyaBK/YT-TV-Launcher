@@ -1,0 +1,14 @@
+# OS specific files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+
+# Extension specific
+*.crx
+*.pem
+
+# Project helper scripts
+generate_icon.py
