@@ -35,9 +35,13 @@
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
 
+## 🛡️ Security
+
+If you find a security vulnerability, please follow our [Security Policy](SECURITY.md).
+
 ## 🤝 Contributing
 
-Contributions are welcome! Feel free to open issues or submit pull requests to improve the extension.
+Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before getting started.
 
 ---
 *Disclaimer: This project is not affiliated with Google or YouTube.*
